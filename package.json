@@ -1,0 +1,16 @@
+{
+  "name": "accessibility-audit",
+  "version": "2.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Chrome extension + Claude skill + CLI for WCAG 2.2 accessibility audits.",
+  "type": "module",
+  "scripts": {
+    "sync": "node tools/sync.mjs",
+    "check": "node tools/sync.mjs --check",
+    "setup": "npm run sync && npm --prefix skill/accessibility-audit/scripts install",
+    "collect": "node skill/accessibility-audit/scripts/collect.mjs",
+    "demo": "node skill/accessibility-audit/scripts/collect.mjs examples/test-page.html"
+  },
+  "engines": { "node": ">=18" }
+}

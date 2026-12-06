@@ -1,0 +1,74 @@
+<!doctype html>
+<!-- Deliberately inaccessible page used to sanity-check the collector and the skill.
+     Do NOT copy these patterns. Each block lists the signals it should trigger. -->
+<html>
+<head>
+  <meta charset="utf-8">
+  <title></title> <!-- doc-title-missing; also no lang on <html> -> doc-lang-missing -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no"> <!-- viewport-zoom-disabled -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; }
+    .low { color: #999; background: #fff; }                       /* contrast-below-aa */
+    .hero { background: linear-gradient(#444, #888); color: #ccc; padding: 16px; } /* gradient background */
+    .clip { width: 120px; height: 20px; overflow: hidden; }       /* text-spacing-causes-clipping */
+    .icon-btn { width: 16px; height: 16px; border: 0; background: #ddd; } /* target-size-below-24px, name-missing */
+    .nofocus:focus { outline: none; }                             /* no-visible-focus-indicator */
+    a.nofocus { color: #06c; }
+    .sticky { position: fixed; bottom: 0; left: 0; right: 0; height: 60px; background: #222; color: #fff; }
+    .wide { width: 600px; background: #eee; }                     /* reflow-horizontal-scroll-at-320px */
+    .fake-btn { cursor: pointer; color: #036; }
+    input { border: 1px solid #ddd; }                             /* control-boundary-contrast-below-3 */
+    .small { font-size: 10px; }                                   /* font-size-below-12px */
+  </style>
+</head>
+<body>
+  <div class="hero">Welcome banner on a gradient</div>
+
+  <nav><a href="/a">Home</a> <a href="/b">Products</a></nav>   <!-- multiple-nav-unlabelled (with the next nav) -->
+  <nav><a href="/c" target="_blank">Docs</a></nav>             <!-- new-window-not-announced -->
+
+  <h3>Skipped heading levels</h3>                              <!-- no-h1, heading-level-skipped (none yet) -->
+  <h5>Even deeper</h5>                                         <!-- heading-level-skipped -->
+
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="50" height="50"> <!-- alt-missing -->
+  <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="50" height="50" alt="IMG_2041.jpg"> <!-- alt-looks-like-filename -->
+  <a href="/cart"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="30" height="30" alt=""></a> <!-- decorative-image-is-only-content-of-link, name-missing -->
+
+  <p class="low">Low contrast paragraph that is hard to read for many people.</p>
+  <p class="small">Tiny text.</p>
+  <p style="font-size:11px; text-align:justify; line-height:1.1">Inline px font size, justified, tight line height.</p>
+
+  <a href="/more">Read more</a> <a href="/other">Read more</a>      <!-- link-text-generic, same-link-text-different-destinations -->
+  <a href="javascript:void(0)" class="nofocus">Do something</a>      <!-- link-used-as-button, no-visible-focus-indicator -->
+  <a class="nofocus" onclick="go()">No href anchor</a>               <!-- anchor-without-href -->
+  <div class="fake-btn" onclick="go()">Custom clickable div</div>    <!-- custom-control-no-role -->
+  <button class="icon-btn"></button>                                 <!-- name-missing, target-size-below-24px -->
+  <button aria-label="Close dialog">Dismiss</button>                 <!-- label-not-in-accessible-name -->
+  <div role="buton" tabindex="0">typo role</div>                     <!-- invalid-aria-role -->
+  <div aria-hidden="true"><a href="/hidden">Focusable inside aria-hidden</a></div>
+  <span aria-labelledby="ghost">Broken ref</span>                    <!-- aria-reference-to-missing-id -->
+
+  <div class="clip">This sentence is clipped once text spacing is increased by the user.</div>
+
+  <form>
+    <input type="text" placeholder="Email address" name="email">      <!-- form-control-placeholder-only, autocomplete-missing -->
+    <input type="text" name="first_name">                             <!-- form-control-no-name -->
+    <label for="pw">Password</label>
+    <input type="password" id="pw" onpaste="return false">            <!-- password-paste-blocked -->
+    <input type="radio" name="size" value="s"> Small
+    <input type="radio" name="size" value="m"> Medium                 <!-- choice-group-without-fieldset -->
+    <select><option>One</option></select>                             <!-- form-control-no-name -->
+    <div class="g-recaptcha"></div>                                   <!-- captcha-present -->
+    <button type="submit">Send</button>
+  </form>
+
+  <table><tr><td>A</td><td>B</td></tr><tr><td>1</td><td>2</td></tr></table> <!-- table-no-header-cells -->
+  <video src="x.mp4" autoplay loop></video>                          <!-- media flags -->
+  <iframe src="about:blank" width="200" height="50"></iframe>        <!-- iframe-no-title -->
+  <div draggable="true">Drag me</div>
+  <div class="wide">Fixed 600px wide element</div>
+
+  <div class="sticky">Sticky cookie bar that can cover focused controls</div>
+  <script>function go(){}</script>
+</body>
+</html>

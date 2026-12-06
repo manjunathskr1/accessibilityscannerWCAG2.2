@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Accessibility Blueprint Exporter",
+  "version": "2.0.0",
+  "description": "Exports DOM, contrast, focus, form and ARIA metadata as JSON for a WCAG 2.2 audit with Claude.",
+  "permissions": ["activeTab", "scripting"],
+  "action": {
+    "default_title": "Export accessibility blueprint (JSON)"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
